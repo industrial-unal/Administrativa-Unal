@@ -1,0 +1,32 @@
+---
+// La entrada es un tablero: el nombre, dos fotos reales y el plan de diez semestres sobre vidrio
+import '../styles/portada.css';
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+import plan from '../data/malla/plan.json';
+const { programa: p } = SITIO;
+const MAYOR = Math.max(...plan.semestres.map((s) => s.creditos));
+---
+<section class="portada" id="portada">
+  <div class="ancho tablero">
+    <div class="tablero__t">
+      <h1 class="portada__t">Ingeniería <span>Administrativa</span></h1>
+      <p class="portada__p">Decide con datos: finanzas, mercadeo, operaciones y proyectos con la base de un ingeniero. En la Facultad de Minas, UNAL Medellín.</p>
+    </div>
+    <figure class="tablero__a"><Foto nombre={'congreso'} primera /></figure>
+    <figure class="tablero__b"><Foto nombre={'semillero'} primera /></figure>
+    <div class="tablero__plan vidrio">
+      <p class="plan__n"><b>{p.creditos}</b> créditos en {p.semestres} semestres</p>
+      <ol class="plan__barras" role="list" aria-label="Créditos por semestre">
+        {plan.semestres.map((s) => (
+          <li style={`--v:${s.creditos / MAYOR};--i:${s.semestre}`}><span class="solo-lector">Semestre {s.semestre}: {s.creditos} créditos</span><i aria-hidden="true"></i><b aria-hidden="true">{s.semestre}</b></li>
+        ))}
+      </ol>
+    </div>
+    <dl class="tablero__ficha vidrio">
+      <div><dt>Título</dt><dd>{p.titulo}</dd></div>
+      <div><dt>Modalidad</dt><dd>Presencial y diurna</dd></div>
+      <div><dt>Se ofrece desde</dt><dd>{p.creacion}</dd></div>
+    </dl>
+  </div>
+</section>

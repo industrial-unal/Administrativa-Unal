@@ -1,0 +1,32 @@
+---
+// Los cuatro frentes de la carrera (folleto de acreditación), en un mosaico de fotos con rótulos de vidrio
+import '../styles/frentes.css';
+import Foto from './Foto.astro';
+const FRENTES = [
+  { nombre: 'Finanzas', foto: 'mesas', materias: 'Contabilidad, Matemáticas Financieras y Administración Financiera',
+    texto: 'Lees las cuentas de una empresa, evalúas inversiones y decides cómo financiarlas.' },
+  { nombre: 'Mercadeo', foto: 'charla', materias: 'Fundamentos de Mercadeo e Investigación de Mercados',
+    texto: 'Entiendes a quién le vendes, investigas el mercado y planeas la estrategia comercial.' },
+  { nombre: 'Producción', foto: 'clase', materias: 'Investigación de Operaciones I y II y Gestión de Procesos',
+    texto: 'Modelas la operación para asignar bien los recursos, manejar inventarios y reducir esperas.' },
+  { nombre: 'Gestión', foto: 'panel', materias: 'Teoría Administrativa, Talento Humano y Administración Estratégica',
+    texto: 'Organizas equipos, diseñas la estrategia y llevas proyectos desde la idea hasta que funcionan.' },
+] as const;
+---
+<section class="sec frentes" id="frentes">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Cuatro frentes, una misma base</h2><p>Matemáticas y estadística de ingeniería puestas a tomar decisiones en una organización.</p></div>
+    <div class="mosaico">
+      {FRENTES.map((f) => (
+        <article class="frente" data-frente>
+          <Foto nombre={f.foto} />
+          <div class="frente__v vidrio">
+            <h3 class="sub">{f.nombre}</h3>
+            <p>{f.texto}</p>
+            <p class="frente__m"><b>En la malla:</b> {f.materias}.</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+---
+import '../styles/inicio.css';
+import Base from '../layouts/Base.astro';
+import Egresado from '../components/Egresado.astro';
+import Frentes from '../components/Frentes.astro';
+import Grupos from '../components/Grupos.astro';
+import Icono from '../components/Icono.astro';
+import Porque from '../components/Porque.astro';
+import Portada from '../components/Portada.astro';
+import Vida from '../components/Vida.astro';
+import { SITIO } from '../data/sitio.js';
+
+const { autor, representacion } = SITIO;
+---
+<Base titulo="Ingeniería Administrativa UNAL Medellín · Guía estudiantil" pagina="inicio"
+  descripcion="Ingeniería Administrativa en la UNAL Medellín: perfil del egresado, malla de 166 créditos, avance de carrera, grupos estudiantiles y convenios.">
+  <main>
+    <Portada />
+    <Frentes />
+    <Egresado />
+    <Porque />
+
+    <Vida />
+
+    <Grupos />
+
+    <section class="sec app" id="app">
+      <div class="ancho app__in">
+        <div>
+          <h2 class="sub">Llévala en el celular</h2>
+          <p>Instálala en el celular o el computador. Lo que ya viste funciona sin internet.</p>
+        </div>
+        <button type="button" class="boton" data-instalar><Icono nombre="download" />Instalar gratis</button>
+      </div>
+    </section>
+
+    <section class="sec repre" id="representacion">
+      <div class="ancho">
+        <div class="sec__cab"><h2 class="h" data-rv>Tu representación</h2><p>Para dudas de la carrera, escríbele a tu delegado o entra al grupo.</p></div>
+        <div class="repre__t vidrio">
+          {representacion.personas.map((x) => (
+            <div class="repre__p">
+              <h3 class="sub">{x.nombre}</h3>
+              <p>{x.cargo}</p>
+              <ul class="canales" role="list">
+                <li><a class="canal canal--ig" href={x.instagram.url} target="_blank" rel="noopener"><Icono nombre="instagram" />{x.instagram.cuenta}</a></li>
+                <li><a class="canal" href={`mailto:${x.correo}`}><Icono nombre="mail" />{x.correo}</a></li>
+              </ul>
+            </div>
+          ))}
+          <div class="repre__p">
+            <h3 class="sub">La carrera</h3>
+            <p>Avisos, dudas y compañeros de Ingeniería Administrativa</p>
+            <ul class="canales" role="list">
+              <li><a class="canal canal--ig" href={representacion.instagram.url} target="_blank" rel="noopener"><Icono nombre="instagram" />{representacion.instagram.cuenta}</a></li>
+              <li><a class="canal canal--wa" href={SITIO.whatsapp} target="_blank" rel="noopener"><Icono nombre="users" />Grupo de WhatsApp de la carrera</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contacto" id="contacto">
+      <div class="ancho">
+        <div class="contacto__in vidrio">
+          <h2 class="sub">¿Algo no cuadra? Escríbeme</h2>
+          <p>Soy {autor.nombre}, hice esta web y corrijo lo que veas mal. Para temas de la carrera, habla con tu delegado.</p>
+          <ul class="canales">
+            <li><a class="canal" href={autor.instagram.url} target="_blank" rel="noopener"><Icono nombre="instagram" />{autor.instagram.cuenta}</a></li>
+            <li><a class="canal" href={`mailto:${autor.correo}`}><Icono nombre="mail" />{autor.correo}</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

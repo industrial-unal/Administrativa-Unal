@@ -1,0 +1,30 @@
+// Fotos de la web: qué se ve, cuánto mide el archivo y de quién es. Los créditos del pie salen de aquí.
+export const CREDITOS = {
+  folleto: {"texto":"Facultad de Minas, del folleto de acreditación del programa","que":"vista aérea y fachada","url":"https://old-minas.medellin.unal.edu.co/images/VicedeAca/Acreditacion/brochures/Brochure_Acreditacin_Ing_Administrativa_compressed.pdf"},
+  prexia: {"texto":"Semillero PREXIA, de su sitio web","que":"actividades y encuentros del semillero","url":"https://sites.google.com/unal.edu.co/prexiaforum"},
+  aneiap: {"texto":"ANEIAP capítulo UNALMED, de su sitio web","que":"seminario y actividades del capítulo","url":"https://sites.google.com/aneiap.co/capitulounalmed"},
+  sajor: {"texto":"SajoR, en Wikimedia Commons (dominio público)","que":"entrada de la Facultad","url":"https://commons.wikimedia.org/wiki/File:UNAL-Bloque_M3-Facultad_de_Minas-Medellin.JPG"},
+  kamilo: {"texto":"Kamilokardona, en Wikimedia Commons (CC BY-SA 3.0)","que":"murales y vestíbulo, reducidas","url":"https://commons.wikimedia.org/wiki/Category:Facultad_de_Minas"},
+  lilayis: {"texto":"Lilayis, en Wikimedia Commons (CC BY-SA 4.0)","que":"museo, reducida","url":"https://commons.wikimedia.org/wiki/File:Museo_Geociencias.jpg"},
+  soilros: {"texto":"SoilRos, en Wikimedia Commons (CC BY-SA 3.0)","que":"bloque M5, reducida","url":"https://commons.wikimedia.org/wiki/File:Facultad_de_Minas_de_la_Universidad_Nacional.jpg"},
+};
+export const FOTOS = {
+  congreso: {"ancho":1280,"alto":960,"credito":"prexia","alt":"Asistentes al VI Encuentro Internacional de Semilleros posan junto a la pantalla del evento"},
+  fachada: {"ancho":899,"alto":1509,"credito":"folleto","alt":"Entrada de la Facultad Nacional de Minas con su mural"},
+  aerea: {"ancho":853,"alto":1069,"credito":"folleto","alt":"Vista aérea del bloque M3 y los jardines de la Facultad"},
+  semillero: {"ancho":1600,"alto":783,"credito":"prexia","alt":"Grupo del semillero PREXIA reunido en un salón"},
+  mesas: {"ancho":1600,"alto":783,"credito":"prexia","alt":"Estudiantes trabajan en grupo alrededor de una mesa en la biblioteca"},
+  charla: {"ancho":1600,"alto":783,"credito":"prexia","alt":"Conferencista habla de pie junto a una pantalla en un auditorio"},
+  clase: {"ancho":1600,"alto":783,"credito":"prexia","alt":"Estudiantes atienden una exposición en un salón de clase"},
+  panel: {"ancho":960,"alto":540,"credito":"aneiap","alt":"Panel de cinco invitados conversa en un seminario de ANEIAP"},
+  entrada: {"ancho":1600,"alto":1200,"credito":"sajor","alt":"Escalinata y portada de la Facultad de Minas"},
+  vestibulo: {"ancho":1600,"alto":1200,"credito":"kamilo","alt":"Vestíbulo de columnas del bloque M5 con su piso de mosaico"},
+  mural: {"ancho":1600,"alto":1200,"credito":"kamilo","alt":"Mural a color en el pórtico del bloque M3"},
+  frescos: {"ancho":1600,"alto":1200,"credito":"kamilo","alt":"Dos murales sobre la historia de la ciencia en el bloque M3"},
+  museo: {"ancho":1600,"alto":1187,"credito":"lilayis","alt":"Sala del Museo de Geociencias con vitrinas y ventanales"},
+  bloque: {"ancho":1600,"alto":1067,"credito":"soilros","alt":"Fachada curva del bloque M5 bajo el cielo azul"},
+  capitulo: {"ancho":780,"alto":520,"credito":"aneiap","alt":"Capítulo de ANEIAP con camisetas azules frente al pendón del seminario"},
+  danza: {"ancho":420,"alto":520,"credito":"aneiap","alt":"Presentación de danza tradicional durante la inauguración del seminario"},
+  encuentro: {"ancho":1200,"alto":800,"credito":"prexia","alt":"Participantes del Encuentro de Semilleros frente a un edificio de la Facultad, con banderas de Colombia y Brasil"},
+  letras: {"ancho":780,"alto":520,"credito":"aneiap","alt":"Organizadores celebran alrededor de las letras gigantes del seminario"},
+};
