@@ -5,7 +5,7 @@ import { PAGINAS, json, navegador, servir } from './apoyo.mjs';
 
 /** Cada apartado y lo mínimo de texto que debe traer para darse por terminado */
 const APARTADOS = {
-  '/': [['#portada', 70], ['#frentes', 300], ['#egresado', 600], ['#porque', 350], ['#grupos', 250], ['#representacion', 150], ['#vida', 40], ['#app', 60], ['#contacto', 120]],
+  '/': [['#portada', 70], ['#frentes', 300], ['#recorrido', 900], ['#egresado', 600], ['#porque', 350], ['#grupos', 250], ['#representacion', 150], ['#vida', 40], ['#app', 60], ['#contacto', 120]],
   '/malla': [['#malla', 900], ['#asignaturas', 300]],
   '/avance': [['main', 300]],
   '/intercampus': [['main', 600]],

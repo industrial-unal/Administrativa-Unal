@@ -264,3 +264,24 @@
   align-items: center;
   gap: var(--e3);
 }
+
+/* La foto de «Por qué escogerla» se descubre al llegar */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .porque__f {
+      animation-name: descubrir;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes descubrir {
+  from {
+    clip-path: inset(14% 14% 14% 14% round var(--r3));
+  }
+  to {
+    clip-path: inset(0 round var(--r3));
+  }
+}

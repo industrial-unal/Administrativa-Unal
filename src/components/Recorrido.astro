@@ -1,0 +1,41 @@
+---
+// El recorrido: al bajar, los diez semestres pasan de lado con sus materias y los créditos que llevas
+import '../styles/recorrido.css';
+import plan from '../data/malla/plan.json';
+import { asignaturas } from '../data/malla/asignaturas.json';
+import { SITIO } from '../data/sitio.js';
+
+const TOTAL = SITIO.programa.creditos;
+const NOMBRES = new Map(asignaturas.map((a) => [a.codigo, a.nombre]));
+// Las bolsas repetidas (dos libres elecciones) se leen como una sola línea con su cuenta
+const materias = (items) => {
+  const cuenta = new Map();
+  for (const x of items) {
+    const n = x.tipo === 'asignatura' ? NOMBRES.get(x.codigo) : x.nombre;
+    cuenta.set(n, (cuenta.get(n) ?? 0) + 1);
+  }
+  return [...cuenta].map(([n, veces]) => n.replace(/\*$/, '') + (veces > 1 ? ` (${veces})` : ''));
+};
+const semestres = plan.semestres.map((s, i) => ({
+  ...s,
+  materias: materias(s.items),
+  llevas: plan.semestres.slice(0, i + 1).reduce((t, x) => t + x.creditos, 0),
+}));
+---
+<section class="recorrido" id="recorrido">
+  <div class="recorrido__fijo">
+    <div class="ancho recorrido__marco">
+      <div class="sec__cab"><h2 class="h">Diez semestres, paso a paso</h2><p>El plan sugerido: qué ves en cada semestre y cuánto llevas de la carrera.</p></div>
+      <ol class="recorrido__tira" role="list" tabindex="0" aria-label="Plan de estudios por semestre">
+        {semestres.map((s) => (
+          <li class="paso" data-paso>
+            <h3 class="paso__n"><span>Semestre</span> {s.semestre}</h3>
+            <ul role="list">{s.materias.map((m) => <li>{m}</li>)}</ul>
+            <p class="paso__l"><b data-llevas>{s.llevas}</b> de {TOTAL} créditos</p>
+            <i class="paso__b" style={`--v:${s.llevas / TOTAL}`} aria-hidden="true"></i>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

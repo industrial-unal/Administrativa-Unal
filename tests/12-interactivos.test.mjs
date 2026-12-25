@@ -89,3 +89,18 @@ describe('galería de la vida estudiantil', () => {
     assert.equal(await p.$eval('#vida .cinta', (n) => getComputedStyle(n).overflowX), 'auto');
   }, { reducedMotion: 'reduce' }));
 });
+
+describe('recorrido por semestres', () => {
+  test('diez semestres que suman los créditos del programa, y el scroll los hace avanzar', () => en(async (p) => {
+    const llevas = await p.$$eval('#recorrido [data-llevas]', (n) => n.map((x) => Number(x.textContent)));
+    assert.equal(llevas.length, 10);
+    assert.equal(llevas.at(-1), 166);
+    const borde = () => p.$eval('#recorrido [data-paso]:last-child', (n) => n.getBoundingClientRect().right);
+    const ir = (parte) => p.$eval('#recorrido', (n, f) => scrollTo({ top: n.offsetTop + (n.offsetHeight - innerHeight) * f, behavior: 'instant' }), parte);
+    await ir(0);
+    assert.ok(await borde() > 1280, 'el último semestre no debe verse al empezar');
+    await ir(1);
+    await p.waitForTimeout(300);
+    assert.ok(await borde() <= 1280, 'al final del recorrido se ve el último semestre');
+  }));
+});

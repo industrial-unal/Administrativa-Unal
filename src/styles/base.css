@@ -180,7 +180,7 @@
   }
 
   .sec {
-    padding: var(--e9) 0;
+    padding: var(--e8) 0;
   }
   .sec__cab {
     max-width: 760px;
@@ -454,7 +454,7 @@
       width: calc(100% - 32px);
     }
     .sec {
-      padding: var(--e8) 0;
+      padding: var(--e7) 0;
     }
     .sec__cab p,
     .cab__t p {

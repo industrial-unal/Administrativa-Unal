@@ -1,0 +1,104 @@
+/* Recorrido por semestres. Por defecto es una fila que se desliza; en pantallas grandes la mueve el scroll */
+.recorrido {
+  --ficha: 290px;
+  padding-block: var(--e8);
+  background:
+    radial-gradient(50% 60% at 85% 20%, color-mix(in srgb, var(--verde) 55%, transparent), transparent 70%),
+    var(--noche);
+  color: var(--blanco);
+}
+.recorrido__marco {
+  container-type: inline-size;
+}
+.recorrido .sec__cab p {
+  color: var(--gris-200);
+}
+.recorrido__tira {
+  display: flex;
+  gap: var(--e4);
+  margin: var(--e6) 0 0;
+  padding: 0 0 var(--e3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.recorrido :focus-visible {
+  outline-color: var(--cielo);
+}
+.paso {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(var(--ficha), 80cqw);
+  padding: var(--e5);
+  scroll-snap-align: start;
+  border-radius: var(--r3);
+  background: var(--blanco);
+  color: var(--noche);
+}
+.paso__n {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--t7);
+  line-height: 1;
+  color: var(--verde);
+}
+.paso__n span {
+  display: block;
+  margin-bottom: var(--e1);
+  font-size: var(--t2);
+  color: var(--gris);
+}
+.paso ul {
+  display: grid;
+  gap: var(--e2);
+  margin: var(--e4) 0 var(--e5);
+  font-size: var(--t2);
+  line-height: 1.35;
+}
+.paso__l {
+  margin-top: auto;
+  font-size: var(--t2);
+}
+.paso__l b {
+  font-family: var(--f-titulo);
+  font-size: var(--t5);
+}
+.paso__b {
+  height: 6px;
+  margin-top: var(--e2);
+  border-radius: var(--r-pildora);
+  background: linear-gradient(var(--verde) 0 0) left / calc(var(--v) * 100%) 100% no-repeat var(--gris-100);
+}
+/* El scroll recorre la carrera: la sección se queda fija y la fila avanza */
+@media (prefers-reduced-motion: no-preference) and (min-width: 861px) and (min-height: 660px) {
+  @supports (animation-timeline: view()) {
+    .recorrido {
+      height: 300vh;
+      padding-block: 0;
+      view-timeline: --recorrido block;
+    }
+    .recorrido__fijo {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      height: 100vh;
+      padding-top: var(--e8);
+      overflow: clip;
+    }
+    .recorrido__tira {
+      width: max-content;
+      overflow: visible;
+      animation-name: avanzar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --recorrido;
+      animation-range: contain 4% contain 96%;
+    }
+  }
+}
+@keyframes avanzar {
+  to {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}

@@ -53,3 +53,19 @@
     padding-top: var(--e10);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .frente img {
+      animation-name: acercar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+@keyframes acercar {
+  from {
+    scale: 1.2;
+  }
+}

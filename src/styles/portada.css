@@ -67,32 +67,51 @@
   font-size: var(--t6);
   line-height: 1;
 }
-.plan__barras {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: var(--e2);
+.plan__franja {
+  display: flex;
+  gap: var(--e1);
+  height: 14px;
   margin-top: var(--e4);
 }
-.plan__barras li {
-  display: grid;
-  grid-template-rows: 96px auto;
-  gap: var(--e1);
-  text-align: center;
+.plan__franja i {
+  flex: var(--v) 1 0;
+  border-radius: var(--r-pildora);
+  background: var(--verde);
+  transform-origin: left;
 }
-.plan__barras i {
-  align-self: end;
-  height: 100%;
-  border-radius: var(--r1);
-  background: var(--marino);
-  transform: scaleY(var(--v));
-  transform-origin: bottom;
+.plan__franja i:nth-child(2) {
+  background: var(--noche);
 }
-.plan__barras li:last-child i {
-  background: color-mix(in srgb, var(--ambar) 60%, var(--noche));
+.plan__franja i:nth-child(3) {
+  background: var(--ambar);
 }
-.plan__barras b {
-  font-size: var(--t1);
-  font-weight: 600;
+.plan__partes {
+  margin: var(--e3) 0 0;
+}
+.plan__partes li {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding-block: var(--e2);
+  border-top: 1px solid color-mix(in srgb, var(--noche) 12%, transparent);
+}
+.plan__partes li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--verde);
+}
+.plan__partes li:nth-child(2)::before {
+  background: var(--noche);
+}
+.plan__partes li:nth-child(3)::before {
+  background: var(--ambar);
+}
+.plan__partes b {
+  margin-left: auto;
+  font-family: var(--f-titulo);
+  font-size: var(--t4);
 }
 .tablero__ficha {
   display: flex;
@@ -114,19 +133,27 @@
   font-weight: 600;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .plan__barras i {
-    animation: subir 700ms var(--sal) calc(var(--i) * 50ms) backwards;
+  .plan__franja i {
+    animation: llenar 700ms var(--sal) backwards;
+  }
+  .plan__franja i:nth-child(2) {
+    animation-delay: 160ms;
+  }
+  .plan__franja i:nth-child(3) {
+    animation-delay: 320ms;
   }
   @supports (animation-timeline: view()) {
     .tablero figure img {
-      animation: hondura linear both;
+      animation-name: hondura;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
     }
   }
 }
-@keyframes subir {
+@keyframes llenar {
   from {
-    transform: scaleY(0);
+    transform: scaleX(0);
   }
 }
 @keyframes hondura {
@@ -157,11 +184,5 @@
   }
   .tablero__ficha {
     order: 3;
-  }
-  .plan__barras {
-    gap: var(--e1);
-  }
-  .plan__barras li {
-    grid-template-rows: 72px auto;
   }
 }

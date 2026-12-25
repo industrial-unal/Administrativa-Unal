@@ -1,11 +1,11 @@
 ---
-// La entrada es un tablero: el nombre, dos fotos reales y el plan de diez semestres sobre vidrio
+// La entrada es un tablero: el nombre, dos fotos reales y la composición de los créditos sobre vidrio
 import '../styles/portada.css';
 import Foto from './Foto.astro';
 import { SITIO } from '../data/sitio.js';
-import plan from '../data/malla/plan.json';
+import { componentes, agrupaciones } from '../data/malla/componentes.json';
 const { programa: p } = SITIO;
-const MAYOR = Math.max(...plan.semestres.map((s) => s.creditos));
+const PARTES = componentes.map((c) => ({ ...c, creditos: agrupaciones.filter((a) => a.componente === c.id).reduce((t, a) => t + a.exigidos, 0) }));
 ---
 <section class="portada" id="portada">
   <div class="ancho tablero">
@@ -17,11 +17,10 @@ const MAYOR = Math.max(...plan.semestres.map((s) => s.creditos));
     <figure class="tablero__b"><Foto nombre={'semillero'} primera /></figure>
     <div class="tablero__plan vidrio">
       <p class="plan__n"><b>{p.creditos}</b> créditos en {p.semestres} semestres</p>
-      <ol class="plan__barras" role="list" aria-label="Créditos por semestre">
-        {plan.semestres.map((s) => (
-          <li style={`--v:${s.creditos / MAYOR};--i:${s.semestre}`}><span class="solo-lector">Semestre {s.semestre}: {s.creditos} créditos</span><i aria-hidden="true"></i><b aria-hidden="true">{s.semestre}</b></li>
-        ))}
-      </ol>
+      <div class="plan__franja" aria-hidden="true">{PARTES.map((x) => <i style={`--v:${x.creditos}`}></i>)}</div>
+      <ul class="plan__partes" role="list" aria-label="Composición de los créditos">
+        {PARTES.map((x) => <li><span>{x.nombre}</span><b>{x.creditos}</b></li>)}
+      </ul>
     </div>
     <dl class="tablero__ficha vidrio">
       <div><dt>Título</dt><dd>{p.titulo}</dd></div>
